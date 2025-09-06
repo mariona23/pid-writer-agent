@@ -1,0 +1,395 @@
+// package.json
+{
+  "name": "pid-writer-agent",
+  "version": "1.0.0",
+  "private": true,
+  "homepage": "https://pid-writer.markdarocha.com",
+  "dependencies": {
+    "@testing-library/jest-dom": "^5.16.4",
+    "@testing-library/react": "^13.3.0",
+    "@testing-library/user-event": "^13.5.0",
+    "@types/jest": "^27.5.2",
+    "@types/node": "^16.11.56",
+    "@types/react": "^18.0.17",
+    "@types/react-dom": "^18.0.6",
+    "@vercel/analytics": "^1.1.1",
+    "@vercel/speed-insights": "^1.0.2",
+    "lucide-react": "^0.263.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.4.0",
+    "react-scripts": "5.0.1",
+    "typescript": "^4.7.4",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.8",
+    "postcss": "^8.4.16",
+    "tailwindcss": "^3.1.8"
+  }
+}
+
+// tailwind.config.js
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/**/*.{js,jsx,ts,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'brand-blue': '#2563eb',
+        'brand-dark': '#1e40af',
+      },
+      fontFamily: {
+        'brand': ['Inter', 'sans-serif'],
+      },
+    },
+  },
+  plugins: [],
+}
+
+// postcss.config.js
+module.exports = {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+}
+
+// src/index.tsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import './index.css';
+import App from './App';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
+
+const root = ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+);
+
+root.render(
+  <React.StrictMode>
+    <App />
+    <Analytics />
+    <SpeedInsights />
+  </React.StrictMode>
+);
+
+// src/index.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animation utilities */
+.fade-in {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+// public/index.html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta name="description" content="Professional PID Writer Agent - Generate Project Initiation Documents using AI. Expert project management tools by Mark Da Rocha." />
+    <meta name="keywords" content="project management, PID, project initiation document, AI tools, Mark Da Rocha, business analysis, project planning" />
+    <meta name="author" content="Mark Da Rocha" />
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="PID Writer Agent | Professional Project Documentation Tool" />
+    <meta property="og:description" content="Generate professional Project Initiation Documents using advanced AI technology. Streamline your project planning process." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://pid-writer.markdarocha.com" />
+    <meta property="og:image" content="%PUBLIC_URL%/og-image.png" />
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PID Writer Agent | Professional Project Documentation" />
+    <meta name="twitter:description" content="Generate professional Project Initiation Documents using AI" />
+    <meta name="twitter:image" content="%PUBLIC_URL%/twitter-image.png" />
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "PID Writer Agent",
+      "description": "Professional Project Initiation Document generator using AI",
+      "url": "https://pid-writer.markdarocha.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web Browser",
+      "author": {
+        "@type": "Person",
+        "name": "Mark Da Rocha",
+        "url": "https://www.markdarocha.com"
+      }
+    }
+    </script>
+    
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    
+    <title>PID Writer Agent | Professional Project Documentation | Mark Da Rocha</title>
+  </head>
+  <body>
+    <noscript>
+      <div style="padding: 20px; text-align: center; font-family: Arial, sans-serif;">
+        <h2>JavaScript Required</h2>
+        <p>You need to enable JavaScript to run the PID Writer Agent.</p>
+        <p>Please enable JavaScript in your browser settings and refresh the page.</p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+  </body>
+</html>
+
+// vercel.json
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
+
+// .env.example
+# Copy this file to .env.local and add your actual values
+# REACT_APP_GOOGLE_ANALYTICS_ID=GA_MEASUREMENT_ID
+# REACT_APP_API_BASE_URL=https://api.markdarocha.com
+# REACT_APP_ENVIRONMENT=production
+
+// src/components/LoadingSpinner.tsx
+import React from 'react';
+
+interface LoadingSpinnerProps {
+  size?: 'sm' | 'md' | 'lg';
+  text?: string;
+}
+
+export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ 
+  size = 'md', 
+  text = 'Processing...' 
+}) => {
+  const sizeClasses = {
+    sm: 'w-4 h-4',
+    md: 'w-8 h-8',
+    lg: 'w-12 h-12'
+  };
+
+  return (
+    <div className="flex flex-col items-center justify-center space-y-3">
+      <div className={`${sizeClasses[size]} animate-spin rounded-full border-2 border-blue-200 border-t-blue-600`}></div>
+      {text && <p className="text-sm text-gray-600">{text}</p>}
+    </div>
+  );
+};
+
+// src/utils/exportUtils.ts
+export const exportToPDF = (content: string, filename: string = 'project-initiation-document') => {
+  // This is a placeholder for PDF export functionality
+  // In production, you might want to use libraries like jsPDF or html2pdf
+  const element = document.createElement('a');
+  const file = new Blob([content], { type: 'text/plain' });
+  element.href = URL.createObjectURL(file);
+  element.download = `${filename}.txt`;
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+};
+
+export const exportToWord = (content: string, filename: string = 'project-initiation-document') => {
+  // This is a placeholder for Word export functionality
+  // In production, you might want to use libraries like docx or mammoth
+  const htmlContent = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <title>${filename}</title>
+      <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; margin: 40px; }
+        h1, h2, h3 { color: #2563eb; }
+        pre { background: #f8f9fa; padding: 15px; border-radius: 5px; }
+      </style>
+    </head>
+    <body>
+      <pre>${content}</pre>
+    </body>
+    </html>
+  `;
+  
+  const element = document.createElement('a');
+  const file = new Blob([htmlContent], { type: 'application/msword' });
+  element.href = URL.createObjectURL(file);
+  element.download = `${filename}.doc`;
+  document.body.appendChild(element);
+  element.click();
+  document.body.removeChild(element);
+};
+
+// src/utils/analytics.ts
+export const trackEvent = (eventName: string, properties?: Record<string, any>) => {
+  // Google Analytics 4 event tracking
+  if (typeof window !== 'undefined' && (window as any).gtag) {
+    (window as any).gtag('event', eventName, properties);
+  }
+  
+  // You can also add other analytics providers here
+  console.log('Event tracked:', eventName, properties);
+};
+
+export const trackPIDGeneration = (documentCount: number, processingTime: number) => {
+  trackEvent('pid_generated', {
+    document_count: documentCount,
+    processing_time_seconds: processingTime,
+    timestamp: new Date().toISOString()
+  });
+};
+
+export const trackFileUpload = (fileType: string, fileSize: number) => {
+  trackEvent('file_uploaded', {
+    file_type: fileType,
+    file_size_kb: Math.round(fileSize / 1024),
+    timestamp: new Date().toISOString()
+  });
+};
